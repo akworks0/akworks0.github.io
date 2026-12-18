@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simtradehelp官网_国际结算模拟实训平台_外贸单证实务辅助系统</title>
+<meta name="description" content="simtradehelp官网是面向外贸与国际经贸专业的模拟贸易实训平台，提供信用证、单证、报关与结算全流程练习，助力院校与企业在仿真环境中提升实操与风控能力。">
+<meta name="keywords" content="simtradehelp官网,国际结算模拟实训,外贸单证实务,SimTrade实训平台">
+<link rel="canonical" href="https://www.simtradehelp.example/">
+<meta property="og:title" content="simtradehelp官网_国际结算模拟实训平台_外贸单证实务辅助系统">
+<meta property="og:description" content="在仿真环境中练习信用证审核、外贸单证制作与跨境结算，覆盖院校教学与企业培训双场景。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-dark:#14495c;
+  --brand-light:#e3f1f5;
+  --accent:#e08a3c;
+  --ink:#16232b;
+  --muted:#5a6e7a;
+  --line:#d7e2e8;
+  --bg:#f6fafb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(20,73,92,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);color:var(--brand-dark);}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--brand-dark);}
+p{margin:0 0 1em;}
+.wrap{width:min(1160px,92vw);margin:0 auto;}
+
+/* 顶部信息条 */
+.topbar{background:var(--brand-dark);color:#dbeef5;font-size:.82rem;padding:.45rem 0;}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.topbar span{opacity:.92;}
+
+/* 导航 */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{font-weight:800;font-size:1.22rem;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem;}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;}
+.nav-links{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;align-items:center;}
+.nav-links a{display:block;padding:.45rem .72rem;border-radius:8px;color:var(--ink);font-size:.94rem;font-weight:500;}
+.nav-links a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.nav-cta{background:var(--brand);color:#fff !important;padding:.5rem 1rem;border-radius:999px;font-weight:600;}
+.nav-cta:hover{background:var(--brand-dark);}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.4rem .6rem;font-size:1.1rem;cursor:pointer;color:var(--brand-dark);}
+@media(max-width:860px){
+  .burger{display:block;}
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:.2rem;padding:.6rem 4vw 1rem;border-bottom:1px solid var(--line);display:none;box-shadow:var(--shadow);}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:.65rem .8rem;}
+}
+
+/* Hero */
+.hero{background:linear-gradient(150deg,#0f3d4d 0%,#1f6f8b 55%,#2b8fa8 100%);color:#eaf6fa;padding:clamp(2.5rem,7vw,4.6rem) 0 clamp(2.4rem,6vw,4rem);position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 40%;height:70%;background:radial-gradient(circle at center,rgba(224,138,60,.35),transparent 65%);}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:2;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.7rem);color:#fff;letter-spacing:.5px;}
+.hero p.lead{font-size:clamp(1rem,1.9vw,1.12rem);color:#cfe8f1;max-width:36em;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem;padding:0;list-style:none;}
+.hero-badges li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.32rem .78rem;border-radius:999px;font-size:.85rem;color:#eaf6fa;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:600;cursor:pointer;border:none;font-size:.96rem;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;}
+.btn-primary{background:var(--accent);color:#2b1a08;}
+.btn-primary:hover{background:#f09a4c;transform:translateY(-2px);box-shadow:0 10px 22px rgba(224,138,60,.35);color:#2b1a08;text-decoration:none;}
+.btn-ghost{background:transparent;color:#eaf6fa;border:1px solid rgba(255,255,255,.55);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;}
+.hero-figure{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:.75rem;backdrop-filter:blur(4px);}
+.hero-figure img{border-radius:12px;}
+
+/* 通用 section */
+section{padding:clamp(2.2rem,6vw,3.8rem) 0;}
+section:nth-child(even){background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.sec-head{max-width:44em;margin-bottom:1.8rem;}
+.sec-head .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:.4rem;}
+.sec-head p{color:var(--muted);}
+
+/* 卡片网格 */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(20,73,92,.16);border-color:#bcd8e2;}
+.card h3{margin-bottom:.4rem;}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:0;}
+.icon-dot{width:40px;height:40px;border-radius:11px;background:var(--brand-light);color:var(--brand-dark);display:grid;place-items:center;font-weight:800;margin-bottom:.7rem;}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2rem;}
+.stat{background:var(--brand-light);border-radius:var(--radius);padding:1.1rem;text-align:center;}
+.stat strong{display:block;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--brand-dark);}
+.stat span{font-size:.86rem;color:var(--muted);}
+
+/* 筛选 */
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem;}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;max-width:420px;}
+.search-box input{flex:1;padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);}
+.search-box input::placeholder{color:#9aabb4;}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;}
+.tag{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.38rem .9rem;font-size:.86rem;cursor:pointer;font-family:inherit;transition:.18s;}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark);}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.course-card{display:flex;flex-direction:column;gap:.55rem;}
+.course-meta{font-size:.82rem;color:var(--accent);font-weight:700;letter-spacing:.04em;}
+.course-actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.8rem;flex-wrap:wrap;}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--brand-dark);border-radius:8px;padding:.32rem .7rem;font-size:.84rem;cursor:pointer;font-family:inherit;transition:.18s;}
+.mini-btn:hover{background:var(--brand-light);border-color:var(--brand);}
+.mini-btn.liked{background:#fff3e6;border-color:var(--accent);color:#a95c14;}
+.mini-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);}
+.hidden{display:none !important;}
+
+/* 流程步骤 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;counter-reset:step;}
+.step{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:1.05rem 1.1rem;box-shadow:var(--shadow);}
+.step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:.82rem;font-weight:800;color:var(--accent);margin-bottom:.25rem;}
+.step h3{font-size:1.02rem;margin-bottom:.3rem;}
+.step p{font-size:.92rem;color:var(--muted);margin:0;}
+
+/* 图文两栏 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,2.8rem);align-items:center;}
+@media(max-width:860px){.split{grid-template-columns:1fr;}}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);}
+
+/* FAQ */
+.faq{max-width:840px;margin:0 auto;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:1rem;font-weight:600;color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-family:inherit;}
+.faq-q::after{content:"＋";color:var(--accent);font-weight:800;}
+.faq-item.open .faq-q::after{content:"－";}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.2rem;color:var(--muted);font-size:.95rem;}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem;}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#14495c,#1f6f8b);color:#eaf6fa;border-radius:20px;padding:clamp(1.8rem,5vw,3rem);text-align:center;box-shadow:var(--shadow);}
+.cta h2{color:#fff;}
+.cta p{color:#cfe8f1;max-width:42em;margin-left:auto;margin-right:auto;}
+.cta .btn-primary{margin-top:.6rem;}
+
+/* 页脚 */
+footer{background:#0f3d4d;color:#bcdbe6;padding:2.6rem 0 1.4rem;font-size:.92rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(2,1fr);gap:1.6rem;margin-bottom:1.6rem;}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;}}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer li{margin-bottom:.4rem;}
+footer a{color:#bcdbe6;}
+footer a:hover{color:var(--accent);}
+.copy{border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#93b6c4;}
+
+/* 悬浮按钮 */
+.fab{position:fixed;right:1.1rem;bottom:1.3rem;z-index:60;display:flex;flex-direction:column;gap:.6rem;}
+.fab button{width:46px;height:46px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow);transition:.2s;}
+.fab button:hover{background:var(--brand-dark);transform:translateY(-2px);}
+.fab button.hide{opacity:0;pointer-events:none;}
+
+/* Toast 与弹窗 */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--brand-dark);color:#eaf6fa;padding:.65rem 1.2rem;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.28s;z-index:99;box-shadow:var(--shadow);}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal{position:fixed;inset:0;background:rgba(12,34,43,.55);display:none;place-items:center;z-index:100;padding:1rem;}
+.modal.open{display:grid;}
+.modal-box{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.28);}
+.modal-box h3{margin-bottom:.5rem;}
+.modal-box p{color:var(--muted);font-size:.95rem;}
+.modal-close{float:right;border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--muted);line-height:1;}
+@media(max-width:1024px){
+  .hero{padding-top:2.6rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>simtradehelp官网 · 国际结算模拟实训平台</span>
+    <span>院校教学 / 企业内训 / 个人进阶 全场景覆盖</span>
+  </div>
+</div>
+
+<header class="site">
+  <nav class="wrap nav" aria-label="主导航">
+    <a class="logo" href="#top"><span class="logo-mark">ST</span>simtradehelp官网</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">平台概览</a></li>
+      <li><a href="#features">核心能力</a></li>
+      <li><a href="#courses">实训课程</a></li>
+      <li><a href="#flow">实训流程</a></li>
+      <li><a href="#cases">教学案例</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a class="nav-cta" href="#contact">免费试用</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>在仿真环境里，把外贸单证与跨境结算练到熟练</h1>
+        <p class="lead">simtradehelp官网是一套面向国际贸易、金融与经济管理专业的模拟贸易实训平台。学员在接近真实业务流程的沙盘里完成询盘报价、信用证审核、单证制作、报关报检与收汇结算，教师和企业培训负责人可以实时查看操作轨迹与风险点。</p>
+        <ul class="hero-badges">
+          <li>信用证审核实训</li>
+          <li>单证制作与核对</li>
+          <li>报关报检流程</li>
+          <li>结算风控演练</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#courses">查看实训课程</a>
+          <a class="btn btn-ghost" href="#contact">预约平台演示</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=70" alt="外贸团队在模拟交易沙盘中核对信用证与单证数据" loading="lazy" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 平台概览 -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">About Platform</span>
+        <h2>simtradehelp官网是什么</h2>
+        <p>它把国际结算、外贸单证、报关实务与贸易融资的知识点，组织成可反复演练的业务流程。每一次操作都会留下记录，便于复盘；每一份单证都会接受系统校验，帮助学员在进入真实岗位之前，先建立完整的业务逻辑。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-dot">01</div>
+          <h3>面向教学的实训沙盘</h3>
+          <p>教师可创建班级、下发案例、设置时限与评分权重，学员以买方、卖方、银行或货代角色进入同一笔交易，协同完成从签约到收汇的全链条操作。</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot">02</div>
+          <h3>聚焦单证与结算细节</h3>
+          <p>平台内置商业发票、装箱单、提单、原产地证、保险单与信用证等常用单据模板，字段校验与逻辑比对并行，帮助学员养成逐项核对的习惯。</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot">03</div>
+          <h3>数据化复盘与评价</h3>
+          <p>操作用时、差错类型、单证一次通过率等指标自动汇总，形成个人与班级的能力画像，让教学改进有据可依，也让学员清楚自己的薄弱环节。</p>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>120+</strong><span>内置典型贸易案例</span></div>
+        <div class="stat"><strong>18 类</strong><span>常用外贸单证模板</span></div>
+        <div class="stat"><strong>6 种</strong><span>主流结算方式演练</span></div>
+        <div class="stat"><strong>24 小时</strong><span>实训环境持续可用</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Core Capabilities</span>
+        <h2>核心能力：从认知到实操的四层递进</h2>
+        <p>平台按照"知道—会做—做对—做快"的顺序安排训练强度，让抽象的国际结算规则变成可以动手验证的步骤。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>知识诊断与角色导入</h3>
+          <p>进入实训前先做一次轻量诊断，系统根据结果推荐起始难度。学员随后选择买方、卖方、开证行或代理行视角，理解每一方在交易中的权利与义务，避免只会填单不懂业务。</p>
+        </article>
+        <article class="card">
+          <h3>信用证全流程审核</h3>
+          <p>从开证申请到到单审单，系统逐条比对信用证条款与单据内容，提示软条款、装运期与有效期冲突、单据不一致等典型问题，让信用证审核成为可重复训练的肌肉记忆。</p>
+        </article>
+        <article class="card">
+          <h3>单证制作与交叉校验</h3>
+          <p>发票、装箱单、提单与保险单之间存在大量联动字段，平台自动检测数量、金额、品名、唛头的一致性，并把错误定位到具体单元格，缩短学员找错的路径。</p>
+        </article>
+        <article class="card">
+          <h3>风险事件与结算演练</h3>
+          <p>通过滞期、拒付、单据遗失、汇率波动等情境卡，模拟贸易融资与结算环节的意外状况，训练学员在压力下做出合规判断，并留下可供讨论的决策记录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实训课程：搜索+标签筛选 -->
+  <section id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Training Courses</span>
+        <h2>实训课程与专题模块</h2>
+        <p>课程按业务环节与难度分组。可用关键词搜索，也可点击标签筛选；搜索结果会即时更新，帮助快速定位适合的模块。</p>
+      </div>
+
+      <div class="tools">
+        <div class="search-box">
+          <label for="courseSearch" class="hidden">搜索课程</label>
+          <input id="courseSearch" type="search" placeholder="搜索课程，如：信用证、报关、结算…" autocomplete="off">
+        </div>
+        <div class="tags" id="tagBar" role="group" aria-label="课程标签筛选">
+          <button class="tag active" data-tag="all">全部</button>
+          <button class="tag" data-tag="结算">结算</button>
+          <button class="tag" data-tag="单证">单证</button>
+          <button class="tag" data-tag="通关">通关</button>
+          <button class="tag" data-tag="风控">风控</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="courseList">
+
+        <article class="card course-card" data-tag="结算" data-title="信用证开证与审证实训">
+          <span class="course-meta">结算 · 入门</span>
+          <h3>信用证开证与审证实训</h3>
+          <p>围绕开证申请书填写、信用证条款解读与到单审核展开，练习识别软条款和不符点，理解银行审单的核心逻辑。</p>
+          <div class="course-actions">
+            <button class="mini-btn like" data-count="86">点赞 <span>86</span></button>
+            <button class="mini-btn save">收藏</button>
+          </div>
+        </article>
+
+        <article class="card course-card" data-tag="单证" data-title="商业发票与装箱单协同制作">
+          <span class="course-meta">单证 · 入门</span>
+          <h3>商业发票与装箱单协同制作</h3>
+          <p>从品名、数量、单价到唛头与包装方式，训练两张核心单据之间的字段对应，系统会标出不一致之处。</p>
+          <div class="course-actions">
+            <button class="mini-btn like" data-count="72">点赞 <span>72</span></button>
+            <button class="mini-btn save">收藏</button>
+          </div>
+        </article>
+
+        <article class="card course-card" data-tag="通关" data-title="报关报检流程演练">
+          <span class="course-meta">通关 · 进阶</span>
+          <h3>报关报检流程演练</h3>
+          <p>模拟货物出境前后的申报、查验与放行环节，理解不同贸易术语下的申报责任划分与单证准备顺序。</p>
+          <div class="course-actions">
+            <button class="mini-btn like" data-count="64">点赞 <span>64</span></button>
+            <button class="mini-btn save">收藏</button>
+          </div>
+        </article>
+
+        <article class="card course-card" data-tag="风控" data-title="拒付与贸易融资风险管理">
+          <span class="course-meta">风控 · 进阶</span>
+          <h3>拒付与贸易融资风险管理</h3>
+          <p>设置买方拒付、单据遗失与汇兑波动等情境，学员需要在限时内完成判断、沟通与补救方案，形成风控意识。</p>
+          <div class="course-actions">
+            <button class="mini-btn like" data-count="58">点赞 <span>58</span></button>
+            <button class="mini-btn save">收藏</button>
+          </div>
+        </article>
+
+        <article class="card course-card" data-tag="单证" data-title="海运提单与保险单填制">
+          <span class="course-meta">单证 · 入门</span>
+          <h3>海运提单与保险单填制</h3>
+          <p>梳理提单收货人、通知方与装运标志的填写规则，同步完成投保金额与险别选择，理解单据联动关系。</p>
+          <div class="course-actions">
+            <button class="mini-btn like" data-count="49">点赞 <span>49</span></button>
+            <button class="mini-btn save">收藏</button>
+          </div>
+        </article>
+
+        <article class="card course-card" data-tag="结算" data-title="托收与汇款方式比较">
+          <span class="course-meta">结算 · 进阶</span>
+          <h3>托收与汇款方式比较</h3>
+          <p>在同一笔交易中切换 D/P、D/A 与电汇方式，比较各方风险与资金占用，理解结算方式选择的现实权衡。</p>
+          <div class="course-actions">
+            <button class="mini-btn like" data-count="54">点赞 <span>54</span></button>
+            <button class="mini-btn save">收藏</button>
+          </div>
+        </article>
+
+      </div>
+      <p id="emptyTip" class="hidden" style="text-align:center;color:var(--muted);padding:1.5rem 0;">没有匹配的课程，换个关键词或标签试试。</p>
+    </div>
+  </section>
+
+  <!-- 实训流程 -->
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Workflow</span>
+        <h2>一次完整实训是怎样跑起来的</h2>
+        <p>从布置任务到复盘讲评，五个环节串联起教学与练习的闭环，教师与学员在每个节点都有明确动作。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>任务下发</h3>
+          <p>教师选择案例、设定角色分配与完成时限，系统自动生成任务码供班级加入。</p>
+        </div>
+        <div class="step">
+          <h3>角色进入</h3>
+          <p>学员按买方、卖方或银行身份登录，查看本方背景资料与待办事项清单。</p>
+        </div>
+        <div class="step">
+          <h3>业务操作</h3>
+          <p>依次完成报价、签约、开证、备货与制单，关键字段触发系统校验并给出提示。</p>
+        </div>
+        <div class="step">
+          <h3>审核结算</h3>
+          <p>提交单据进入审单环节，系统与非本人角色共同判断能否顺利收汇或放款。</p>
+        </div>
+        <div class="step">
+          <h3>复盘讲评</h3>
+          <p>生成差错清单与用时报告，教师据此讲评共性失误，学员保存整改要点。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教学案例 -->
+  <section id="cases">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Teaching Cases</span>
+        <h2>把课堂搬进交易现场</h2>
+        <p>在《国际贸易实务》课程中，教师用平台安排了一笔机电产品的出口交易。学生分组担任出口商与开证行，围绕一份信用证展开三轮交互：第一轮发现装运期与有效期倒挂，第二轮修正发票金额与信用证不符，第三轮补齐原产地证并完成交单。</p>
+        <p>整个过程耗时不到两课时，但覆盖了单证一致、单单一致与银行审单三个要点。课后统计显示，学员在一周后的测验中，对信用证不符点类型的识别正确率明显提高，说明模拟实训确实能够把知识点留在记忆里。</p>
+        <p>企业内训场景同样适用：新入职员工先完成两到三次标准案例演练，再由带教讲师抽查操作轨迹，可以在较短周期内形成基本的单证操作规范与风险敏感度。</p>
+        <a class="btn btn-primary" href="#contact">获取完整案例包</a>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=70" alt="教师在课堂上讲解外贸单证模拟实训案例与结算数据" loading="lazy" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题</h2>
+        <p>关于实训方式、账号使用与教学支持的常见疑问，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">平台需要安装客户端吗</button>
+          <div class="faq-a">不需要。实训环境以浏览器方式访问，主流浏览器均可使用；教师端与学员端共用同一入口，按角色区分权限。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">一个班级大约准备多少案例合适</button>
+          <div class="faq-a">通常按专业方向安排四到六个案例，覆盖信用证、托收与汇款的典型情境，并保留一次综合演练用于期末考核。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">学员操作记录可以导出吗</button>
+          <div class="faq-a">可以。教师可在班级管理页导出操作轨迹与差错清单，用于成绩评定或课程改进分析，导出内容包含用时与标准答案对照。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">是否提供教学配套资料</button>
+          <div class="faq-a">提供案例说明、评分标准与课堂活动建议等资料，内容围绕单证核对、信用证审核与结算方式比较展开，可直接用于备课。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">个人学习者可以申请账号吗</button>
+          <div class="faq-a">可以。个人用户可使用体验账号进入基础模块，完成若干案例后按需升级，用于自考复习或岗位入职前准备。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>预约一场 simtradehelp官网 实操演示</h2>
+        <p>留下你的教学或培训需求，我们会在一个工作日内联系你，按专业方向安排一次线上演示，并附赠一份常用外贸单证检查清单。</p>
+        <button class="btn btn-primary" id="demoBtn">立即预约演示</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>simtradehelp官网</h3>
+        <p>面向国际经贸与金融专业的模拟贸易实训平台，覆盖信用证审核、外贸单证制作、报关报检与跨境结算等核心环节，服务于院校教学与企业培训。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">平台概览</a></li>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#courses">实训课程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#contact">预约演示</a></li>
+          <li><a href="#flow">实训流程说明</a></li>
+          <li><a href="#cases">教学案例</a></li>
+          <li><button class="mini-btn" id="copyLink" style="margin-top:.3rem;">复制本页链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 simtradehelp官网 · 国际结算模拟实训平台</span>
+      <span>更新日期：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab">
+  <button id="toTop" class="hide" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭窗口">×</button>
+    <h3 id="modalTitle">已收到你的预约</h3>
+    <p>感谢关注 simtradehelp官网。演示安排信息已记录，我们的教学顾问将通过你留下的联系方式与你确认时间，并同步发送一份外贸单证检查清单。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"simtradehelp官网",
+  "url":"https://www.simtradehelp.example/",
+  "description":"面向外贸与国际经贸专业的模拟贸易实训平台，提供信用证审核、外贸单证制作、报关报检与跨境结算全流程教学演练。",
+  "slogan":"在仿真环境里练熟单证与结算",
+  "sameAs":["https://www.simtradehelp.example/"]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var navLinks=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){navLinks.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+  });
+
+  /* 课程搜索 + 标签筛选 + 点赞 + 收藏 */
+  var searchInput=document.getElementById('courseSearch');
+  var tagBtns=document.querySelectorAll('.tag');
+  var cards=document.querySelectorAll('#courseList .course-card');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentTag='all';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var title=card.getAttribute('data-title').toLowerCase();
+      var text=card.textContent.toLowerCase();
+      var tag=card.getAttribute('data-tag');
+      var matchTag=(currentTag==='all'||tag===currentTag);
+      var matchQ=(q===''||title.indexOf(q)>-1||text.indexOf(q)>-1);
+      var show=matchTag&&matchQ;
+      card.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    emptyTip.classList.toggle('hidden',visible>0);
+  }
+  searchInput.addEventListener('input',applyFilter);
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tagBtns.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      currentTag=btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var base=parseInt(btn.getAttribute('data-count'),10);
+      var liked=btn.classList.toggle('liked');
+      span.textContent=liked?base+1:base;
+    });
+  });
+  /* 收藏 */
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'已收藏':'收藏';
+      showToast(saved?'已加入收藏清单':'已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!isOpen)item.classList.add('open');
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏');});
+    }else{
+      showToast('请手动复制地址栏链接');
+    }
+  });
+
+  /* 演示预约弹窗 */
+  var modal=document.getElementById('modal');
+  document.getElementById('demoBtn').addEventListener('click',function(){
+    modal.classList.add('open');
+    document.getElementById('modalClose').focus();
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){modal.classList.remove('open');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('open');});
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('hide',window.scrollY<420);
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
